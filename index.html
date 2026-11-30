@@ -7,6 +7,7 @@
     <title>Document</title>
   </head>
   <body class="">
+    <!-- header -->
     <header
       class="w-full h-[100px] bg-green-600 flex items-center justify-between p-[20px]"
     >
@@ -45,6 +46,55 @@
         </li>
       </ul>
     </header>
+    <!-- search section -->
+    <section class="flex justify-around h-[90px] items-center">
+      <!-- search -->
+      <input
+        id="search"
+        placeholder="Cherche..."
+        class="w-[300px] border-[1px] border-gray-300 h-fit p-[7px] rounded-[10px]"
+      />
+
+      <!-- category-select -->
+      <select
+        name="categories"
+        id="category-select"
+        class="border-[1px] border-gray-300 h-fit p-[7px] rounded-[10px]"
+      >
+        <option value="" selected>--Please choose an option--</option>
+        <option value="Plante d'intérieur">Plante d'intérieur</option>
+        <option value="Aromatique">Aromatique</option>
+        <option value="Arbre fruitier">Arbre fruitier</option>
+      </select>
+
+      <!-- sorting -->
+      <select
+        name="sorting"
+        id="sorting-select"
+        class="border-[1px] border-gray-300 h-fit p-[7px] rounded-[10px]"
+      >
+        <option value="" selected>--Please choose an option--</option>
+        <option value="a-z">nom (A-Z)</option>
+        <option value="z-a">nom (Z-A)</option>
+        <option value="priceAsc">prix (croissant)</option>
+        <option value="priceDesc">prix (décroissant)</option>
+        <option value="qty">quantité en stock</option>
+      </select>
+
+      <button
+        class="p-[10px] bg-green-600 text-white font-medium rounded-[10px] w-[120px]"
+      >
+        Cherche
+      </button>
+    </section>
+
+    <main class="flex">
+      <!-- aside for weather -->
+      <aside class="bg-red-400">this is aside</aside>
+
+      <!-- list plants section -->
+      <section class="flex-1">hello</section>
+    </main>
   </body>
   <script src="main.js"></script>
 </html>
