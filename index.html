@@ -6,28 +6,44 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Document</title>
   </head>
-  <body>
+  <body class="">
     <header
-      class="w-full h-[100px] bg-green-600 flex items-center justify-between"
+      class="w-full h-[100px] bg-green-600 flex items-center justify-between p-[20px]"
     >
-      <div>LOGO</div>
+      <div class="text-white font-bold text-[30px]">
+        Flora<span class="text-green-400">Desk</span>
+      </div>
       <div class="flex w-[50%] justify-around">
-        <div class="references bg-white w-[200px] h-[50px] rounded-[10px]">
+        <div
+          class="references bg-white w-[200px] h-[60px] rounded-[10px] p-[5px]"
+        >
           <div>
-            <p>References</p>
-            <p id="reference" class="">References</p>
+            <p class="text-gray-600">References</p>
+            <p id="reference" class="text-green-700 font-bold">100</p>
           </div>
         </div>
-        <div class="stock bg-white w-[200px] h-[50px] rounded-[10px]"></div>
+        <div class="stock bg-white w-[200px] h-[60px] rounded-[10px] p-[5px]">
+          <div>
+            <p class="text-gray-600">Stock</p>
+            <p id="stock" class="text-green-700 font-bold">287</p>
+          </div>
+        </div>
         <div
-          class="stockValue bg-white w-[200px] h-[50px] rounded-[10px]"
-        ></div>
+          class="stockValue bg-white w-[200px] h-[60px] rounded-[10px] p-[5px]"
+        >
+          <div>
+            <p class="text-gray-600">Valeur de Stock (DH)</p>
+            <p id="stock" class="text-green-700 font-bold">2 928 dh</p>
+          </div>
+        </div>
       </div>
-      <div class="right flex">
-        <p>KPI's</p>
-        <p>Menu</p>
-        <p>Meteo</p>
-      </div>
+      <ul class="right flex text-white gap-[20px] font-medium">
+        <li><a> KPI's </a></li>
+        <li><a> Menu </a></li>
+        <li>
+          <a> Meteo </a>
+        </li>
+      </ul>
     </header>
   </body>
   <script src="main.js"></script>
