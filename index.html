@@ -6,39 +6,39 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Document</title>
   </head>
-  <body class="">
+  <body class="min-h-screen overflow-x-hidden bg-gray-50 text-gray-800 antialiased">
     <!-- header -->
     <header
-      class="w-full h-[100px] bg-green-600 flex items-center justify-between p-[20px]"
+      class="w-full min-h-[100px] bg-green-600 flex flex-col items-center gap-4 p-4 lg:flex-row lg:justify-between lg:px-6"
     >
       <div class="text-white font-bold text-[30px]">
         Flora<span class="text-green-400">Desk</span>
       </div>
-      <div class="flex w-[50%] justify-around">
+      <div class="grid w-full grid-cols-1 gap-2 sm:grid-cols-3 lg:w-auto lg:flex lg:gap-3">
         <div
-          class="references bg-white w-[200px] h-[60px] rounded-[10px] p-[5px]"
+          class="references min-w-0 rounded-[10px] bg-white p-3 sm:min-w-[150px]"
         >
           <div>
             <p class="text-gray-600">References</p>
             <p id="reference" class="text-green-700 font-bold">100</p>
           </div>
         </div>
-        <div class="stock bg-white w-[200px] h-[60px] rounded-[10px] p-[5px]">
+        <div class="stock min-w-0 rounded-[10px] bg-white p-3 sm:min-w-[150px]">
           <div>
             <p class="text-gray-600">Stock</p>
             <p id="stock" class="text-green-700 font-bold">287</p>
           </div>
         </div>
         <div
-          class="stockValue bg-white w-[200px] h-[60px] rounded-[10px] p-[5px]"
+          class="stockValue min-w-0 rounded-[10px] bg-white p-3 sm:min-w-[180px]"
         >
           <div>
-            <p class="text-gray-600">Valeur de Stock (DH)</p>
+            <p class="text-gray-600 whitespace-nowrap">Valeur de Stock (DH)</p>
             <p id="stock" class="text-green-700 font-bold">2 928 dh</p>
           </div>
         </div>
       </div>
-      <ul class="right flex text-white gap-[20px] font-medium">
+      <ul class="right flex w-full justify-center gap-6 text-white font-medium lg:w-auto">
         <li><a> KPI's </a></li>
         <li><a> Menu </a></li>
         <li>
@@ -47,19 +47,19 @@
       </ul>
     </header>
     <!-- search section -->
-    <section class="flex justify-around h-[90px] items-center">
+    <section class="mx-auto flex w-full max-w-screen-2xl flex-col gap-3 px-4 py-4 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:items-center lg:justify-around">
       <!-- search -->
       <input
         id="search"
         placeholder="Cherche..."
-        class="w-[300px] border-[1px] border-gray-300 h-fit p-[7px] rounded-[10px]"
+        class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 lg:w-[300px]"
       />
 
       <!-- category-select -->
       <select
         name="categories"
         id="category-select"
-        class="border-[1px] border-gray-300 h-fit p-[7px] rounded-[10px]"
+        class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2"
       >
         <option value="" selected>--Please choose an option--</option>
         <option value="Plante d'intérieur">Plante d'intérieur</option>
@@ -71,7 +71,7 @@
       <select
         name="sorting"
         id="sorting-select"
-        class="border-[1px] border-gray-300 h-fit p-[7px] rounded-[10px]"
+        class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2"
       >
         <option value="" selected>--Please choose an option--</option>
         <option value="a-z">nom (A-Z)</option>
@@ -82,18 +82,226 @@
       </select>
 
       <button
-        class="p-[10px] bg-green-600 text-white font-medium rounded-[10px] w-[120px]"
+        class="w-full rounded-[10px] bg-green-600 p-2.5 font-medium text-white sm:col-span-2 lg:w-[120px]"
       >
         Cherche
       </button>
     </section>
 
-    <main class="flex">
+    <main class="mx-auto grid w-full max-w-screen-2xl grid-cols-1 gap-4 px-4 pb-6 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:items-start">
       <!-- aside for weather -->
-      <aside class="bg-red-400">this is aside</aside>
+      <aside class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-1">
+        <div class="search-box flex flex-col gap-2 sm:flex-row sm:items-center">
+          <input
+            class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2.5"
+            type="text"
+            id="cityInput"
+            placeholder="Entrez une ville (ex: Safi, Rabat)..."
+          />
+          <button
+            id="weatherSearch"
+            class="mt-2 w-full rounded-[10px] bg-green-600 p-2.5 text-white sm:mt-0 sm:w-auto"
+          >
+            Rechercher
+          </button>
+        </div>
+
+        <div id="result " class="mt-4 flex flex-col gap-3 break-words">
+          <h2>name, country</h2>
+          <p><strong>Température actuelle :</strong> temp °C</p>
+          <p><strong>Vitesse du vent :</strong> wind km/h</p>
+          <p>
+            <strong>Précipitations actuelles :</strong> precip mm (Risque du
+            jour : rainProb %)
+          </p>
+          <div class="advice">advice</div>
+        </div>
+      </aside>
+      <!-- form -->
+      <div class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-2">
+        <h2 class="font-bold mb-[10px]">Ajouter ou Modifier une Plante :</h2>
+        <form class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="name" class="sm:w-32 sm:shrink-0">Nom:</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Nom ..."
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="sname">Nom scientifique:</label>
+            <input
+              id="sname"
+              type="text"
+              placeholder="Nom scintifique..."
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="category">Category:</label>
+            <input
+              id="category"
+              placeholder="Category ..."
+              type="text"
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="arrosage">Arrosage:</label>
+            <input
+              id="arrosage"
+              placeholder="arrosage ..."
+              type="text"
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="price">Prix:</label>
+            <input
+              id="price"
+              type="number"
+              placeholder="price ..."
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="url">URL:</label>
+            <input
+              id="url"
+              type="text"
+              placeholder="url ..."
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+          <div>
+            <button
+              class="w-full rounded-[10px] bg-blue-500 p-2.5 text-white sm:w-auto"
+              type="submit"
+            >
+              Ajouter
+            </button>
+          </div>
+        </form>
+      </div>
 
       <!-- list plants section -->
-      <section class="flex-1">hello</section>
+      <section
+        class="plants grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-gray-200 p-3 sm:grid-cols-2 xl:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-4"
+      >
+        <div class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm">
+          <div class="flex flex-col gap-[10px]">
+            <div class="img aspect-[4/3] overflow-hidden rounded-[10px]">
+              <img
+                class="h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80"
+              />
+            </div>
+            <p class="font-bold text-[21px]">Souci des Jardins</p>
+            <p class="Plante ornementale">Category</p>
+            <div class="flex items-center justify-between mt-[10px]">
+              <p class="text-gray-600 font-medium text-[20px]">
+                Prix: <span class="font-bold text-green-700">120 DH</span>
+              </p>
+              <p
+                class="font-medium text-[20px] border-green-300 border-[1px] rounded-[10px] p-[5px]"
+              >
+                <span class="text-green-700 font-medium text-[20px]">12</span>
+                OnStock
+              </p>
+            </div>
+            <div class="mt-[10px] flex justify-around">
+              <button
+                class="text-white p-[10px] bg-red-500 rounded-[10px] w-[120px] font-bold"
+              >
+                Supprimer
+              </button>
+              <button
+                class="text-white p-[10px] bg-blue-500 rounded-[10px] w-[120px] font-bold"
+              >
+                Modifier
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm">
+          <div class="flex flex-col gap-[10px]">
+            <div class="img aspect-[4/3] overflow-hidden rounded-[10px]">
+              <img
+                class="h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80"
+              />
+            </div>
+            <p class="font-bold text-[21px]">Souci des Jardins</p>
+            <p class="Plante ornementale">Category</p>
+            <div class="flex items-center justify-between mt-[10px]">
+              <p class="text-gray-600 font-medium text-[20px]">
+                Prix: <span class="font-bold text-green-700">120 DH</span>
+              </p>
+              <p
+                class="font-medium text-[20px] border-green-300 border-[1px] rounded-[10px] p-[5px]"
+              >
+                <span class="text-green-700 font-medium text-[20px]">12</span>
+                OnStock
+              </p>
+            </div>
+            <div class="mt-[10px] flex justify-around">
+              <button
+                class="text-white p-[10px] bg-red-500 rounded-[10px] w-[120px] font-bold"
+              >
+                Supprimer
+              </button>
+              <button
+                class="text-white p-[10px] bg-blue-500 rounded-[10px] w-[120px] font-bold"
+              >
+                Modifier
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm">
+          <div class="flex flex-col gap-[10px]">
+            <div class="img aspect-[4/3] overflow-hidden rounded-[10px]">
+              <img
+                class="h-full w-full object-cover"
+                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80"
+              />
+            </div>
+            <p class="font-bold text-[21px]">Souci des Jardins</p>
+            <p class="Plante ornementale">Category</p>
+            <div class="flex items-center justify-between mt-[10px]">
+              <p class="text-gray-600 font-medium text-[20px]">
+                Prix: <span class="font-bold text-green-700">120 DH</span>
+              </p>
+              <p
+                class="font-medium text-[20px] border-green-300 border-[1px] rounded-[10px] p-[5px]"
+              >
+                <span class="text-green-700 font-medium text-[20px]">12</span>
+                OnStock
+              </p>
+            </div>
+            <div class="mt-[10px] flex justify-around">
+              <button
+                class="text-white p-[10px] bg-red-500 rounded-[10px] w-[120px] font-bold"
+              >
+                Supprimer
+              </button>
+              <button
+                class="text-white p-[10px] bg-blue-500 rounded-[10px] w-[120px] font-bold"
+              >
+                Modifier
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
   <script src="main.js"></script>
