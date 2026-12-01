@@ -38,7 +38,7 @@
         >
           <div>
             <p class="text-gray-600 whitespace-nowrap">Valeur de Stock (DH)</p>
-            <p id="stock" class="text-green-700 font-bold">2 928 dh</p>
+            <p id="stockValue" class="text-green-700 font-bold">2 928 dh</p>
           </div>
         </div>
       </div>
@@ -166,11 +166,31 @@
           </div>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="exposition">Exposition:</label>
+            <input
+              id="exposition"
+              type="text"
+              placeholder="ex.Plein soleil"
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="arrosage">Arrosage:</label>
             <input
               id="arrosage"
               placeholder="arrosage ..."
               type="text"
+              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+            <label for="quantity">stock:</label>
+            <input
+              id="quantity"
+              placeholder="quantity ..."
+              type="number"
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
@@ -184,6 +204,7 @@
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
+
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="url">URL:</label>
             <input
@@ -193,6 +214,7 @@
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
+
           <div>
             <button
               class="w-full rounded-[10px] bg-blue-500 p-2.5 text-white sm:w-auto"
@@ -208,7 +230,7 @@
       <section
         class="plants grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-gray-200 p-3 sm:grid-cols-2 xl:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-4"
       >
-        <div
+        <!-- <div
           class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"
         >
           <div class="flex flex-col gap-[10px]">
@@ -244,7 +266,7 @@
               </button>
             </div>
           </div>
-        </div>
+        </div> -->
 
         <div
           class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"

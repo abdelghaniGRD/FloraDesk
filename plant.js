@@ -16,8 +16,26 @@ export async function getPlants() {
       console.log("data not exists");
 
       localStorage.setItem("plants", JSON.stringify(data));
+
+      return data;
     }
   } catch (e) {
     console.log(e.message);
   }
+}
+
+export async function kpis() {
+  const data = await getPlants();
+
+  let references = data.plants.filter((plant) => plant.quantity > 0).length;
+
+  let stock = data.plants.reduce((acc, plant) => {
+    return acc + plant.quantity;
+  }, 0);
+
+  let stockValue = data.plants.reduce((acc, plant) => {
+    return acc + plant.quantity * plant.price;
+  }, 0);
+
+  return { references, stock, stockValue };
 }
