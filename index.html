@@ -6,7 +6,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>Document</title>
   </head>
-  <body class="min-h-screen overflow-x-hidden bg-gray-50 text-gray-800 antialiased">
+  <body
+    class="min-h-screen overflow-x-hidden bg-gray-50 text-gray-800 antialiased"
+  >
     <!-- header -->
     <header
       class="w-full min-h-[100px] bg-green-600 flex flex-col items-center gap-4 p-4 lg:flex-row lg:justify-between lg:px-6"
@@ -14,7 +16,9 @@
       <div class="text-white font-bold text-[30px]">
         Flora<span class="text-green-400">Desk</span>
       </div>
-      <div class="grid w-full grid-cols-1 gap-2 sm:grid-cols-3 lg:w-auto lg:flex lg:gap-3">
+      <div
+        class="grid w-full grid-cols-1 gap-2 sm:grid-cols-3 lg:w-auto lg:flex lg:gap-3"
+      >
         <div
           class="references min-w-0 rounded-[10px] bg-white p-3 sm:min-w-[150px]"
         >
@@ -38,7 +42,9 @@
           </div>
         </div>
       </div>
-      <ul class="right flex w-full justify-center gap-6 text-white font-medium lg:w-auto">
+      <ul
+        class="right flex w-full justify-center gap-6 text-white font-medium lg:w-auto"
+      >
         <li><a> KPI's </a></li>
         <li><a> Menu </a></li>
         <li>
@@ -47,7 +53,9 @@
       </ul>
     </header>
     <!-- search section -->
-    <section class="mx-auto flex w-full max-w-screen-2xl flex-col gap-3 px-4 py-4 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:items-center lg:justify-around">
+    <section
+      class="mx-auto flex w-full max-w-screen-2xl flex-col gap-3 px-4 py-4 sm:grid sm:grid-cols-2 lg:flex lg:flex-row lg:items-center lg:justify-around"
+    >
       <!-- search -->
       <input
         id="search"
@@ -88,9 +96,13 @@
       </button>
     </section>
 
-    <main class="mx-auto grid w-full max-w-screen-2xl grid-cols-1 gap-4 px-4 pb-6 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:items-start">
+    <main
+      class="mx-auto grid w-full max-w-screen-2xl grid-cols-1 gap-4 px-4 pb-6 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:items-start"
+    >
       <!-- aside for weather -->
-      <aside class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-1">
+      <aside
+        class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-1"
+      >
         <div class="search-box flex flex-col gap-2 sm:flex-row sm:items-center">
           <input
             class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2.5"
@@ -118,7 +130,9 @@
         </div>
       </aside>
       <!-- form -->
-      <div class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-2">
+      <div
+        class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-2"
+      >
         <h2 class="font-bold mb-[10px]">Ajouter ou Modifier une Plante :</h2>
         <form class="flex flex-col gap-4">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
@@ -194,7 +208,9 @@
       <section
         class="plants grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-gray-200 p-3 sm:grid-cols-2 xl:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-4"
       >
-        <div class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm">
+        <div
+          class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"
+        >
           <div class="flex flex-col gap-[10px]">
             <div class="img aspect-[4/3] overflow-hidden rounded-[10px]">
               <img
@@ -230,7 +246,9 @@
           </div>
         </div>
 
-        <div class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm">
+        <div
+          class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"
+        >
           <div class="flex flex-col gap-[10px]">
             <div class="img aspect-[4/3] overflow-hidden rounded-[10px]">
               <img
@@ -266,7 +284,9 @@
           </div>
         </div>
 
-        <div class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm">
+        <div
+          class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"
+        >
           <div class="flex flex-col gap-[10px]">
             <div class="img aspect-[4/3] overflow-hidden rounded-[10px]">
               <img
@@ -304,5 +324,5 @@
       </section>
     </main>
   </body>
-  <script src="main.js"></script>
+  <script src="main.js" type="module"></script>
 </html>
