@@ -15,9 +15,9 @@ export async function getPlants() {
     } else {
       console.log("data not exists");
 
-      localStorage.setItem("plants", JSON.stringify(data));
+      localStorage.setItem("plants", JSON.stringify(data.plants));
 
-      return data;
+      return data.plants;
     }
   } catch (e) {
     console.log(e.message);
@@ -27,13 +27,13 @@ export async function getPlants() {
 export async function kpis() {
   const data = await getPlants();
 
-  let references = data.plants.filter((plant) => plant.quantity > 0).length;
+  let references = data.filter((plant) => plant.quantity > 0).length;
 
-  let stock = data.plants.reduce((acc, plant) => {
+  let stock = data.reduce((acc, plant) => {
     return acc + plant.quantity;
   }, 0);
 
-  let stockValue = data.plants.reduce((acc, plant) => {
+  let stockValue = data.reduce((acc, plant) => {
     return acc + plant.quantity * plant.price;
   }, 0);
 
@@ -42,4 +42,30 @@ export async function kpis() {
 
 export async function updateLocalStorage(data) {
   localStorage.setItem("plants", JSON.stringify(data));
+}
+
+export async function deletePlantById(id) {
+  const data = await getPlants();
+  let newarr = data.filter((p) => p.id !== id);
+  console.log(newarr);
+  await updateLocalStorage(newarr);
+}
+
+export async function getPlantById(id) {
+  let data = await getPlants();
+
+  let plant = data.find((plant) => plant.id === id);
+
+  return plant;
+}
+
+export async function updatePlant(plant) {
+  let data = await getPlants();
+
+  const index = data.findIndex((p) => p.id === plant.id);
+
+  if (index !== -1) {
+    data.splice(index, 1, plant);
+    await updateLocalStorage(data);
+  }
 }

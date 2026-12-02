@@ -1,4 +1,11 @@
-import { getPlants, kpis, updateLocalStorage } from "./plant.js";
+import {
+  getPlants,
+  kpis,
+  updateLocalStorage,
+  deletePlantById,
+  getPlantById,
+  updatePlant,
+} from "./plant.js";
 
 let plantsParent = document.querySelector(".plants");
 let reference = document.querySelector("#reference");
@@ -18,13 +25,19 @@ const url = document.querySelector("#url");
 
 let data = null;
 
+const Status = Object.freeze({
+  addNewMode: 0,
+  editMode: 1,
+});
+
+let currentStatus = Status.addNewMode;
+let currentPlantId = null;
+
 await loadPlants();
 
 // 1. Extract unique values using Set
-const categories = [...new Set(data.plants.map((plant) => plant.category))];
-const wateringOptions = [
-  ...new Set(data.plants.map((plant) => plant.watering)),
-];
+const categories = [...new Set(data.map((plant) => plant.category))];
+const wateringOptions = [...new Set(data.map((plant) => plant.watering))];
 
 function populateSelect(selectId, items) {
   const select = document.getElementById(selectId);
@@ -43,24 +56,42 @@ populateSelect("watering-select", wateringOptions);
 
 document.addEventListener("submit", async (e) => {
   e.preventDefault();
+  if (currentStatus === Status.addNewMode) {
+    const plant = {
+      id: crypto.randomUUID(),
+      name: name.value,
+      scientificName: sname.value,
+      category: category.value,
+      exposition: exposition.value,
+      watering: watering.value,
+      quantity: Number(quantity.value),
+      price: Number(price.value),
+      image: url.value,
+    };
 
-  const plant = {
-    id: crypto.randomUUID(),
-    name: name.value,
-    scientificName: sname.value,
-    category: category.value,
-    exposition: exposition.value,
-    watering: watering.value,
-    quantity: Number(quantity.value),
-    price: Number(price.value),
-    image: url.value,
-  };
+    data.unshift(plant);
+    await updateLocalStorage(data);
+  } else {
+    let plant = {
+      id: currentPlantId,
+      name: name.value,
+      scientificName: sname.value,
+      category: category.value,
+      exposition: exposition.value,
+      watering: watering.value,
+      quantity: Number(quantity.value),
+      price: Number(price.value),
+      image: url.value,
+    };
 
-  data.plants.unshift(plant);
-  await updateLocalStorage(data);
+    await updatePlant(plant);
+  }
   form.reset();
   await loadPlants();
   await loadStatistics();
+
+  currentStatus = Status.addNewMode;
+  currentPlantId = null;
 });
 
 plantsParent.addEventListener("click", async (e) => {
@@ -69,10 +100,27 @@ plantsParent.addEventListener("click", async (e) => {
     let plant = e.target.closest(".plant");
     await deleteplant(plant.dataset.id);
   } else if (e.target.classList.contains("Modify")) {
+    currentStatus = Status.editMode;
     //updating logic
     let plant = e.target.closest(".plant");
+    currentPlantId = plant.dataset.id;
+
+    await loadPlantsInfoToForm();
   }
 });
+
+async function loadPlantsInfoToForm() {
+  let plant = await getPlantById(currentPlantId);
+  if (!plant) return;
+  name.value = plant.name;
+  sname.value = plant.scientificName;
+  category.value = plant.category;
+  exposition.value = plant.exposition;
+  watering.value = plant.watering;
+  quantity.value = plant.quantity;
+  price.value = plant.price;
+  url.value = plant.image;
+}
 
 async function loadPlants() {
   plantsParent.innerHTML = "";
@@ -84,7 +132,7 @@ async function loadPlants() {
     return;
   }
 
-  data.plants.forEach(async (plan) => {
+  data.forEach(async (plan) => {
     let htmlString = await createPlantTemplate(plan);
 
     const template = document.createElement("template");
@@ -163,10 +211,9 @@ async function loadStatistics() {
   reference.textContent = statistics.references;
   stock.textContent = formattedStock;
   stockValue.textContent = formattedMAD;
-
-  console.log(statistics);
 }
 
 async function deleteplant(id) {
-  
+  await deletePlantById(id);
+  await loadPlants();
 }
