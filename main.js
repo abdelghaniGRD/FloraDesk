@@ -1,21 +1,45 @@
-import { getPlants, kpis } from "./plant.js";
+import { getPlants, kpis, updateLocalStorage } from "./plant.js";
 
 let plantsParent = document.querySelector(".plants");
 let reference = document.querySelector("#reference");
 let stock = document.querySelector("#stock");
 let stockValue = document.querySelector("#stockValue");
+const form = document.querySelector(".addForm");
 
 // form inputs
 const name = document.querySelector("#name");
 const sname = document.querySelector("#sname");
-const category = document.querySelector("#category");
+const category = document.querySelector("#categories-select");
 const exposition = document.querySelector("#exposition");
-const watering = document.querySelector("#arrosage");
+const watering = document.querySelector("#watering-select");
 const quantity = document.querySelector("#quantity");
 const price = document.querySelector("#price");
 const url = document.querySelector("#url");
 
 let data = null;
+
+await loadPlants();
+
+// 1. Extract unique values using Set
+const categories = [...new Set(data.plants.map((plant) => plant.category))];
+const wateringOptions = [
+  ...new Set(data.plants.map((plant) => plant.watering)),
+];
+
+function populateSelect(selectId, items) {
+  const select = document.getElementById(selectId);
+
+  items.forEach((item) => {
+    const option = document.createElement("option");
+    option.value = item;
+    option.textContent = item;
+    select.appendChild(option);
+  });
+}
+
+// 3. Populate both dropdowns
+populateSelect("categories-select", categories);
+populateSelect("watering-select", wateringOptions);
 
 document.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -27,14 +51,27 @@ document.addEventListener("submit", async (e) => {
     category: category.value,
     exposition: exposition.value,
     watering: watering.value,
-    quantity: quantity.value,
-    price: price.value,
+    quantity: Number(quantity.value),
+    price: Number(price.value),
     image: url.value,
   };
 
   data.plants.unshift(plant);
-
+  await updateLocalStorage(data);
+  form.reset();
   await loadPlants();
+  await loadStatistics();
+});
+
+plantsParent.addEventListener("click", async (e) => {
+  if (e.target.classList.contains("Delete")) {
+    //deletion logic
+    let plant = e.target.closest(".plant");
+    await deleteplant(plant.dataset.id);
+  } else if (e.target.classList.contains("Modify")) {
+    //updating logic
+    let plant = e.target.closest(".plant");
+  }
 });
 
 async function loadPlants() {
@@ -96,12 +133,12 @@ async function createPlantTemplate(plant) {
               </div>
               <div class="mt-[10px] flex justify-around">
                 <button
-                  class="text-white p-[10px] bg-red-500 rounded-[10px] w-[120px] font-bold"
+                  class="Delete text-white p-[10px] bg-red-500 rounded-[10px] w-[120px] font-bold"
                 >
                   Supprimer
                 </button>
                 <button
-                  class="text-white p-[10px] bg-blue-500 rounded-[10px] w-[120px] font-bold"
+                  class="Modify text-white p-[10px] bg-blue-500 rounded-[10px] w-[120px] font-bold"
                 >
                   Modifier
                 </button>
@@ -130,4 +167,6 @@ async function loadStatistics() {
   console.log(statistics);
 }
 
-await loadPlants();
+async function deleteplant(id) {
+  
+}

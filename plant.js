@@ -39,3 +39,7 @@ export async function kpis() {
 
   return { references, stock, stockValue };
 }
+
+export async function updateLocalStorage(data) {
+  localStorage.setItem("plants", JSON.stringify(data));
+}

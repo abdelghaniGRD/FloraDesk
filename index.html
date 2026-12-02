@@ -134,7 +134,7 @@
         class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-2"
       >
         <h2 class="font-bold mb-[10px]">Ajouter ou Modifier une Plante :</h2>
-        <form class="flex flex-col gap-4">
+        <form class="addForm flex flex-col gap-4">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="name" class="sm:w-32 sm:shrink-0">Nom:</label>
             <input
@@ -156,13 +156,10 @@
           </div>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-            <label for="category">Category:</label>
-            <input
-              id="category"
-              placeholder="Category ..."
-              type="text"
-              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
-            />
+            <label for="categories-select">Catégorie :</label>
+            <select id="categories-select">
+              <option value="">Toutes les catégories</option>
+            </select>
           </div>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
@@ -176,13 +173,10 @@
           </div>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-            <label for="arrosage">Arrosage:</label>
-            <input
-              id="arrosage"
-              placeholder="arrosage ..."
-              type="text"
-              class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
-            />
+            <label for="watering-select">Arrosage :</label>
+            <select id="watering-select">
+              <option value="">Tous les types d'arrosage</option>
+            </select>
           </div>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
@@ -230,44 +224,6 @@
       <section
         class="plants grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-gray-200 p-3 sm:grid-cols-2 xl:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-4"
       >
-        <!-- <div
-          class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"
-        >
-          <div class="flex flex-col gap-[10px]">
-            <div class="img aspect-[4/3] overflow-hidden rounded-[10px]">
-              <img
-                class="h-full w-full object-cover"
-                src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80"
-              />
-            </div>
-            <p class="font-bold text-[21px]">Souci des Jardins</p>
-            <p class="Plante ornementale">Category</p>
-            <div class="flex items-center justify-between mt-[10px]">
-              <p class="text-gray-600 font-medium text-[20px]">
-                Prix: <span class="font-bold text-green-700">120 DH</span>
-              </p>
-              <p
-                class="font-medium text-[20px] border-green-300 border-[1px] rounded-[10px] p-[5px]"
-              >
-                <span class="text-green-700 font-medium text-[20px]">12</span>
-                OnStock
-              </p>
-            </div>
-            <div class="mt-[10px] flex justify-around">
-              <button
-                class="text-white p-[10px] bg-red-500 rounded-[10px] w-[120px] font-bold"
-              >
-                Supprimer
-              </button>
-              <button
-                class="text-white p-[10px] bg-blue-500 rounded-[10px] w-[120px] font-bold"
-              >
-                Modifier
-              </button>
-            </div>
-          </div>
-        </div> -->
-
         <div
           class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"
         >
