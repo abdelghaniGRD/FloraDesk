@@ -54,6 +54,14 @@ function sortTheArray(arr, sortOption) {
       arr.sort((a, b) => a.price - b.price);
       break;
 
+    case "priceDesc":
+      arr.sort((a, b) => b.price - a.price);
+      break;
+
+    case "qty":
+      arr.sort((a, b) => b.quantity - a.quantity);
+      break;
+
     default:
       break;
   }
