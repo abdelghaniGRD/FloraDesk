@@ -7,11 +7,18 @@ import {
   updatePlant,
 } from "./plant.js";
 
+//KPI's
 let plantsParent = document.querySelector(".plants");
 let reference = document.querySelector("#reference");
 let stock = document.querySelector("#stock");
 let stockValue = document.querySelector("#stockValue");
 const form = document.querySelector(".addForm");
+
+//Search
+const searchInput = document.querySelector("#search");
+const searchCategory = document.querySelector("#category-select");
+const searchSorting = document.querySelector("#sorting-select");
+const btnSearch = document.querySelector("#btnSearch");
 
 // form inputs
 const name = document.querySelector("#name");
@@ -22,6 +29,7 @@ const watering = document.querySelector("#watering-select");
 const quantity = document.querySelector("#quantity");
 const price = document.querySelector("#price");
 const url = document.querySelector("#url");
+const add = document.querySelector("#addNew");
 
 let data = null;
 
@@ -50,9 +58,12 @@ function populateSelect(selectId, items) {
   });
 }
 
-// 3. Populate both dropdowns
+// Populate both dropdowns of the form
 populateSelect("categories-select", categories);
 populateSelect("watering-select", wateringOptions);
+
+// populate both dropdown of the modal
+populateSelect("category-select", categories);
 
 document.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -92,6 +103,7 @@ document.addEventListener("submit", async (e) => {
 
   currentStatus = Status.addNewMode;
   currentPlantId = null;
+  add.textContent = "Ajouter";
 });
 
 plantsParent.addEventListener("click", async (e) => {
@@ -104,8 +116,19 @@ plantsParent.addEventListener("click", async (e) => {
     //updating logic
     let plant = e.target.closest(".plant");
     currentPlantId = plant.dataset.id;
-
+    add.textContent = "Modifier";
     await loadPlantsInfoToForm();
+  }
+});
+
+btnSearch.addEventListener("click", async () => {
+  try {
+    btnSearch.textContent = "Chargement ...";
+    await loadPlants();
+  } catch (e) {
+    console.log(e.message);
+  } finally {
+    btnSearch.textContent = "Cherche";
   }
 });
 
@@ -125,7 +148,11 @@ async function loadPlantsInfoToForm() {
 async function loadPlants() {
   plantsParent.innerHTML = "";
 
-  data = await getPlants();
+  data = await getPlants(
+    searchInput.value,
+    searchCategory.value,
+    searchSorting.value
+  );
 
   if (!data) {
     console.log("returned");

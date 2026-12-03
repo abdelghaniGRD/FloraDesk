@@ -1,4 +1,4 @@
-export async function getPlants() {
+export async function getPlants(searchInput = "", category = "", sorting = "") {
   try {
     let rs = await fetch("./data.json");
     if (!rs.ok) {
@@ -10,14 +10,18 @@ export async function getPlants() {
     let data = await rs.json();
 
     if (local !== null) {
-      console.log("data exists");
-      return JSON.parse(local);
+      let dt = JSON.parse(local);
+      let filtred = dt.filter((p) =>
+        p.name.toLocaleLowerCase().includes(searchInput.toLocaleLowerCase())
+      );
+
+      return filtred;
     } else {
       console.log("data not exists");
 
       localStorage.setItem("plants", JSON.stringify(data.plants));
 
-      return data.plants;
+      return data.plants.filter((p) => p.name.contains(searchInput));
     }
   } catch (e) {
     console.log(e.message);
