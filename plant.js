@@ -4,6 +4,7 @@ export async function getPlants(searchInput = "", category = "", sorting = "") {
     if (!rs.ok) {
       throw new Error("error occured when getting data");
     }
+
     // see if data is already setted in localStorage
     let local = localStorage.getItem("plants");
 
@@ -11,9 +12,20 @@ export async function getPlants(searchInput = "", category = "", sorting = "") {
 
     if (local !== null) {
       let dt = JSON.parse(local);
-      let filtred = dt.filter((p) =>
-        p.name.toLocaleLowerCase().includes(searchInput.toLocaleLowerCase())
-      );
+
+      let filtred = dt.filter((p) => {
+        const matchesSearch = p.name
+          .toLowerCase()
+          .includes(searchInput.toLowerCase());
+
+        // If category is empty (""), return true; otherwise, check for an exact match
+        const matchesCategory = category === "" || p.category === category;
+
+        return matchesSearch && matchesCategory;
+      });
+      if (sorting !== "") {
+        sortTheArray(filtred, sorting);
+      }
 
       return filtred;
     } else {
@@ -21,10 +33,29 @@ export async function getPlants(searchInput = "", category = "", sorting = "") {
 
       localStorage.setItem("plants", JSON.stringify(data.plants));
 
-      return data.plants.filter((p) => p.name.contains(searchInput));
+      return data.plants.filter((p) => p.name.includes(searchInput));
     }
   } catch (e) {
     console.log(e.message);
+  }
+}
+
+function sortTheArray(arr, sortOption) {
+  switch (sortOption) {
+    case "a-z":
+      arr.sort((a, b) => a.name.localeCompare(b.name));
+      break;
+
+    case "z-a":
+      arr.sort((a, b) => b.name.localeCompare(a.name));
+      break;
+
+    case "priceAsc":
+      arr.sort((a, b) => a.price - b.price);
+      break;
+
+    default:
+      break;
   }
 }
 

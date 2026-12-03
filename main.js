@@ -7,6 +7,8 @@ import {
   updatePlant,
 } from "./plant.js";
 
+import {} from "./js/WeatherService.js";
+
 //KPI's
 let plantsParent = document.querySelector(".plants");
 let reference = document.querySelector("#reference");
@@ -19,6 +21,9 @@ const searchInput = document.querySelector("#search");
 const searchCategory = document.querySelector("#category-select");
 const searchSorting = document.querySelector("#sorting-select");
 const btnSearch = document.querySelector("#btnSearch");
+const deleteDialog = document.querySelector("#deleteDialog");
+const cancelDelete = document.querySelector("#cancelDelete");
+const confirmDelete = document.querySelector("#confirmDelete");
 
 // form inputs
 const name = document.querySelector("#name");
@@ -40,6 +45,7 @@ const Status = Object.freeze({
 
 let currentStatus = Status.addNewMode;
 let currentPlantId = null;
+let plantToDeleteId = null;
 
 await loadPlants();
 
@@ -108,9 +114,9 @@ document.addEventListener("submit", async (e) => {
 
 plantsParent.addEventListener("click", async (e) => {
   if (e.target.classList.contains("Delete")) {
-    //deletion logic
     let plant = e.target.closest(".plant");
-    await deleteplant(plant.dataset.id);
+    plantToDeleteId = plant.dataset.id;
+    deleteDialog.showModal();
   } else if (e.target.classList.contains("Modify")) {
     currentStatus = Status.editMode;
     //updating logic
@@ -118,6 +124,21 @@ plantsParent.addEventListener("click", async (e) => {
     currentPlantId = plant.dataset.id;
     add.textContent = "Modifier";
     await loadPlantsInfoToForm();
+  }
+});
+
+cancelDelete.addEventListener("click", () => {
+  deleteDialog.close();
+});
+
+deleteDialog.addEventListener("close", () => {
+  plantToDeleteId = null;
+});
+
+confirmDelete.addEventListener("click", async () => {
+  if (plantToDeleteId) {
+    await deleteplant(plantToDeleteId);
+    deleteDialog.close();
   }
 });
 
