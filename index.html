@@ -139,9 +139,12 @@
               id="name"
               type="text"
               placeholder="Nom ..."
+              aria-describedby="nameError"
+              aria-invalid="false"
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
+          <p id="nameError" class="hidden text-sm text-red-600" aria-live="polite"></p>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="sname">Nom scientifique:</label>
@@ -155,10 +158,11 @@
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="categories-select">Catégorie :</label>
-            <select id="categories-select">
+            <select id="categories-select" aria-describedby="categoryError" aria-invalid="false">
               <option value="">Toutes les catégories</option>
             </select>
           </div>
+          <p id="categoryError" class="hidden text-sm text-red-600" aria-live="polite"></p>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="exposition">Exposition:</label>
@@ -166,9 +170,12 @@
               id="exposition"
               type="text"
               placeholder="ex.Plein soleil"
+              aria-describedby="expositionError"
+              aria-invalid="false"
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
+          <p id="expositionError" class="hidden text-sm text-red-600" aria-live="polite"></p>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="watering-select">Arrosage :</label>
@@ -182,20 +189,28 @@
             <input
               id="quantity"
               placeholder="quantity ..."
-              type="number"
+              type="text"
+              inputmode="numeric"
+              aria-describedby="quantityError"
+              aria-invalid="false"
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
+          <p id="quantityError" class="hidden text-sm text-red-600" aria-live="polite"></p>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="price">Prix:</label>
             <input
               id="price"
-              type="number"
+              type="text"
               placeholder="price ..."
+              inputmode="decimal"
+              aria-describedby="priceError"
+              aria-invalid="false"
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
+          <p id="priceError" class="hidden text-sm text-red-600" aria-live="polite"></p>
 
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <label for="url">URL:</label>
@@ -203,9 +218,12 @@
               id="url"
               type="text"
               placeholder="url ..."
+              aria-describedby="urlError"
+              aria-invalid="false"
               class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2 sm:flex-1"
             />
           </div>
+          <p id="urlError" class="hidden text-sm text-red-600" aria-live="polite"></p>
 
           <div>
             <button

@@ -7,6 +7,15 @@ import {
   updatePlant,
 } from "./plant.js";
 
+import {
+  validateName,
+  validateCategory,
+  validateExposition,
+  validateQuantity,
+  validatePrice,
+  validateImageUrl,
+} from "./js/Validation.js";
+
 import {} from "./js/WeatherService.js";
 
 //KPI's
@@ -35,6 +44,12 @@ const quantity = document.querySelector("#quantity");
 const price = document.querySelector("#price");
 const url = document.querySelector("#url");
 const add = document.querySelector("#addNew");
+const nameError = document.querySelector("#nameError");
+const categoryError = document.querySelector("#categoryError");
+const expositionError = document.querySelector("#expositionError");
+const quantityError = document.querySelector("#quantityError");
+const priceError = document.querySelector("#priceError");
+const urlError = document.querySelector("#urlError");
 
 let data = null;
 
@@ -73,6 +88,48 @@ populateSelect("category-select", categories);
 
 document.addEventListener("submit", async (e) => {
   e.preventDefault();
+
+  const validName = validateName(name.value);
+  const validCategory = validateCategory(category.value);
+  const validExposition = validateExposition(exposition.value);
+  const validQuantity = validateQuantity(quantity.value);
+  const validPrice = validatePrice(price.value);
+  const validUrl = validateImageUrl(url.value);
+
+  nameError.textContent = validName ? "" : "Entrez un nom de plante valide.";
+  nameError.classList.toggle("hidden", validName);
+  name.setAttribute("aria-invalid", !validName);
+
+  categoryError.textContent = validCategory ? "" : "Choisissez une catégorie valide.";
+  categoryError.classList.toggle("hidden", validCategory);
+  category.setAttribute("aria-invalid", !validCategory);
+
+  expositionError.textContent = validExposition ? "" : "Entrez une exposition valide.";
+  expositionError.classList.toggle("hidden", validExposition);
+  exposition.setAttribute("aria-invalid", !validExposition);
+
+  quantityError.textContent = validQuantity ? "" : "La quantité doit être un nombre entier positif ou zéro.";
+  quantityError.classList.toggle("hidden", validQuantity);
+  quantity.setAttribute("aria-invalid", !validQuantity);
+
+  priceError.textContent = validPrice ? "" : "Entrez un prix positif avec maximum deux décimales.";
+  priceError.classList.toggle("hidden", validPrice);
+  price.setAttribute("aria-invalid", !validPrice);
+
+  urlError.textContent = validUrl ? "" : "Entrez une URL qui commence par http:// ou https://.";
+  urlError.classList.toggle("hidden", validUrl);
+  url.setAttribute("aria-invalid", !validUrl);
+
+  if (!validName || !validCategory || !validExposition || !validQuantity || !validPrice || !validUrl) {
+    if (!validName) name.focus();
+    else if (!validCategory) category.focus();
+    else if (!validExposition) exposition.focus();
+    else if (!validQuantity) quantity.focus();
+    else if (!validPrice) price.focus();
+    else url.focus();
+    return;
+  }
+
   if (currentStatus === Status.addNewMode) {
     const plant = {
       id: crypto.randomUUID(),
