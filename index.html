@@ -101,6 +101,7 @@
       <aside
         class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-1"
       >
+        <label for="cityInput" class="font-medium">Météo de la pépinière</label>
         <div class="search-box flex flex-col gap-2 sm:flex-row sm:items-center">
           <input
             class="w-full min-w-0 rounded-[10px] border border-gray-300 p-2.5"
@@ -110,21 +111,23 @@
           />
           <button
             id="weatherSearch"
+            type="button"
             class="mt-2 w-full rounded-[10px] bg-green-600 p-2.5 text-white sm:mt-0 sm:w-auto"
           >
             Rechercher
           </button>
         </div>
 
-        <div id="result " class="mt-4 flex flex-col gap-3 break-words">
-          <h2>name, country</h2>
-          <p><strong>Température actuelle :</strong> temp °C</p>
-          <p><strong>Vitesse du vent :</strong> wind km/h</p>
-          <p>
-            <strong>Précipitations actuelles :</strong> precip mm (Risque du
-            jour : rainProb %)
-          </p>
-          <div class="advice">advice</div>
+        <p id="weatherStatus" class="mt-4 text-sm text-gray-600" role="status" aria-live="polite">
+          Entrez une ville pour afficher la météo.
+        </p>
+        <div id="weatherResult" class="mt-4 hidden flex flex-col gap-3 break-words">
+          <h2 id="weatherLocation" class="font-bold"></h2>
+          <p><strong>Conditions :</strong> <span id="weatherDescription"></span></p>
+          <p><strong>Température actuelle :</strong> <span id="weatherTemperature"></span></p>
+          <p><strong>Vitesse du vent :</strong> <span id="weatherWind"></span></p>
+          <p><strong>Précipitations actuelles :</strong> <span id="weatherPrecipitation"></span></p>
+          <p id="weatherAdvice" class="rounded-lg bg-green-50 p-3 text-green-800"></p>
         </div>
       </aside>
       <!-- form -->
@@ -345,5 +348,4 @@
     </dialog>
   </body>
   <script src="main.js" type="module"></script>
-  <script src="/js/WeatherService.js" type="module"></script>
 </html>

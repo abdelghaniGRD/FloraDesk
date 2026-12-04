@@ -16,7 +16,11 @@ import {
   validateImageUrl,
 } from "./js/Validation.js";
 
-import {} from "./js/WeatherService.js";
+import {
+  getWeather,
+  getWeatherDescription,
+  getCareAdvice,
+} from "./js/WeatherService.js";
 
 //KPI's
 let plantsParent = document.querySelector(".plants");
@@ -30,6 +34,16 @@ const searchInput = document.querySelector("#search");
 const searchCategory = document.querySelector("#category-select");
 const searchSorting = document.querySelector("#sorting-select");
 const btnSearch = document.querySelector("#btnSearch");
+const cityInput = document.querySelector("#cityInput");
+const weatherSearch = document.querySelector("#weatherSearch");
+const weatherStatus = document.querySelector("#weatherStatus");
+const weatherResult = document.querySelector("#weatherResult");
+const weatherLocation = document.querySelector("#weatherLocation");
+const weatherDescription = document.querySelector("#weatherDescription");
+const weatherTemperature = document.querySelector("#weatherTemperature");
+const weatherWind = document.querySelector("#weatherWind");
+const weatherPrecipitation = document.querySelector("#weatherPrecipitation");
+const weatherAdvice = document.querySelector("#weatherAdvice");
 const deleteDialog = document.querySelector("#deleteDialog");
 const cancelDelete = document.querySelector("#cancelDelete");
 const confirmDelete = document.querySelector("#confirmDelete");
@@ -209,6 +223,53 @@ btnSearch.addEventListener("click", async () => {
     btnSearch.textContent = "Cherche";
   }
 });
+
+weatherSearch.addEventListener("click", loadWeather);
+
+cityInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    loadWeather();
+  }
+});
+
+async function loadWeather() {
+  const city = cityInput.value.trim();
+
+  if (city === "") {
+    weatherResult.classList.add("hidden");
+    weatherStatus.textContent = "Entrez le nom d'une ville.";
+    return;
+  }
+
+  weatherSearch.disabled = true;
+  weatherStatus.textContent = "Chargement de la météo...";
+  weatherResult.classList.add("hidden");
+
+  try {
+    const weather = await getWeather(city);
+
+    if (weather === null) {
+      weatherStatus.textContent = "Ville introuvable. Vérifiez le nom et réessayez.";
+      return;
+    }
+
+    weatherLocation.textContent = weather.country
+      ? `${weather.city}, ${weather.country}`
+      : weather.city;
+    weatherDescription.textContent = getWeatherDescription(weather.weatherCode);
+    weatherTemperature.textContent = `${weather.temperature} °C`;
+    weatherWind.textContent = `${weather.windSpeed} km/h`;
+    weatherPrecipitation.textContent = `${weather.precipitation} mm`;
+    weatherAdvice.textContent = getCareAdvice(weather);
+    weatherStatus.textContent = "Météo mise à jour.";
+    weatherResult.classList.remove("hidden");
+  } catch (e) {
+    weatherStatus.textContent = "Impossible de récupérer la météo. Vérifiez votre connexion et réessayez.";
+  } finally {
+    weatherSearch.disabled = false;
+  }
+}
 
 async function loadPlantsInfoToForm() {
   let plant = await getPlantById(currentPlantId);
