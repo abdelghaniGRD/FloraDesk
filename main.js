@@ -22,6 +22,8 @@ import {
   getCareAdvice,
 } from "./js/WeatherService.js";
 
+import { getWeatherFromLocal } from "./js/LocalSrorageService.js";
+
 //KPI's
 let plantsParent = document.querySelector(".plants");
 let reference = document.querySelector("#reference");
@@ -114,27 +116,44 @@ document.addEventListener("submit", async (e) => {
   nameError.classList.toggle("hidden", validName);
   name.setAttribute("aria-invalid", !validName);
 
-  categoryError.textContent = validCategory ? "" : "Choisissez une catégorie valide.";
+  categoryError.textContent = validCategory
+    ? ""
+    : "Choisissez une catégorie valide.";
   categoryError.classList.toggle("hidden", validCategory);
   category.setAttribute("aria-invalid", !validCategory);
 
-  expositionError.textContent = validExposition ? "" : "Entrez une exposition valide.";
+  expositionError.textContent = validExposition
+    ? ""
+    : "Entrez une exposition valide.";
   expositionError.classList.toggle("hidden", validExposition);
   exposition.setAttribute("aria-invalid", !validExposition);
 
-  quantityError.textContent = validQuantity ? "" : "La quantité doit être un nombre entier positif ou zéro.";
+  quantityError.textContent = validQuantity
+    ? ""
+    : "La quantité doit être un nombre entier positif ou zéro.";
   quantityError.classList.toggle("hidden", validQuantity);
   quantity.setAttribute("aria-invalid", !validQuantity);
 
-  priceError.textContent = validPrice ? "" : "Entrez un prix positif avec maximum deux décimales.";
+  priceError.textContent = validPrice
+    ? ""
+    : "Entrez un prix positif avec maximum deux décimales.";
   priceError.classList.toggle("hidden", validPrice);
   price.setAttribute("aria-invalid", !validPrice);
 
-  urlError.textContent = validUrl ? "" : "Entrez une URL qui commence par http:// ou https://.";
+  urlError.textContent = validUrl
+    ? ""
+    : "Entrez une URL qui commence par http:// ou https://.";
   urlError.classList.toggle("hidden", validUrl);
   url.setAttribute("aria-invalid", !validUrl);
 
-  if (!validName || !validCategory || !validExposition || !validQuantity || !validPrice || !validUrl) {
+  if (
+    !validName ||
+    !validCategory ||
+    !validExposition ||
+    !validQuantity ||
+    !validPrice ||
+    !validUrl
+  ) {
     if (!validName) name.focus();
     else if (!validCategory) category.focus();
     else if (!validExposition) exposition.focus();
@@ -250,7 +269,8 @@ async function loadWeather() {
     const weather = await getWeather(city);
 
     if (weather === null) {
-      weatherStatus.textContent = "Ville introuvable. Vérifiez le nom et réessayez.";
+      weatherStatus.textContent =
+        "Ville introuvable. Vérifiez le nom et réessayez.";
       return;
     }
 
@@ -265,7 +285,8 @@ async function loadWeather() {
     weatherStatus.textContent = "Météo mise à jour.";
     weatherResult.classList.remove("hidden");
   } catch (e) {
-    weatherStatus.textContent = "Impossible de récupérer la météo. Vérifiez votre connexion et réessayez.";
+    weatherStatus.textContent =
+      "Impossible de récupérer la météo. Vérifiez votre connexion et réessayez.";
   } finally {
     weatherSearch.disabled = false;
   }
@@ -339,7 +360,7 @@ async function createPlantTemplate(plant) {
                 <p
                   class="font-medium text-[20px] border-green-300 border-[1px] rounded-[10px] p-[5px]"
                 >
-                  <span class="text-green-700 font-medium text-[20px]">${
+                  <span class="quantity text-green-700 font-medium text-[20px]">${
                     plant.quantity
                   }</span>
                   OnStock
@@ -383,3 +404,29 @@ async function deleteplant(id) {
   await deletePlantById(id);
   await loadPlants();
 }
+
+async function initWeather() {
+  const weather = await getWeatherFromLocal();
+  console.log(weather);
+
+  if (!weather) return;
+
+  weatherSearch.disabled = true;
+  weatherStatus.textContent = "Chargement de la météo...";
+  weatherResult.classList.add("hidden");
+
+  weatherLocation.textContent = weather.country
+    ? `${weather.city}, ${weather.country}`
+    : weather.city;
+  weatherDescription.textContent = getWeatherDescription(weather.weatherCode);
+  weatherTemperature.textContent = `${weather.temperature} °C`;
+  weatherWind.textContent = `${weather.windSpeed} km/h`;
+  weatherPrecipitation.textContent = `${weather.precipitation} mm`;
+  weatherAdvice.textContent = getCareAdvice(weather);
+  weatherStatus.textContent = "Météo mise à jour.";
+  weatherResult.classList.remove("hidden");
+
+  weatherSearch.disabled = false;
+}
+
+await initWeather();

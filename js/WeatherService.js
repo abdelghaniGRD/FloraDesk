@@ -1,6 +1,10 @@
+import { setWeatherInLocalStorage } from "./LocalSrorageService.js";
+
 export async function getWeather(city) {
   const locationResponse = await fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&format=json`
+    `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+      city
+    )}&count=1&language=fr&format=json`
   );
 
   if (!locationResponse.ok) {
@@ -28,7 +32,7 @@ export async function getWeather(city) {
     throw new Error("Les données météo sont indisponibles.");
   }
 
-  return {
+  let weather = {
     city: location.name,
     country: location.country,
     temperature: weatherData.current.temperature_2m,
@@ -36,6 +40,10 @@ export async function getWeather(city) {
     precipitation: weatherData.current.precipitation,
     weatherCode: weatherData.current.weather_code,
   };
+
+  await setWeatherInLocalStorage(weather);
+
+  return weather;
 }
 
 export function getWeatherDescription(code) {
@@ -87,7 +95,9 @@ export function getWeatherDescription(code) {
 }
 
 export function getCareAdvice(weather) {
-  const rainyCodes = [51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99];
+  const rainyCodes = [
+    51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99,
+  ];
 
   if (weather.precipitation > 0 || rainyCodes.includes(weather.weatherCode)) {
     return "Risque de pluie : réduisez l'arrosage extérieur.";
