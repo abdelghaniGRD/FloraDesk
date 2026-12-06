@@ -78,6 +78,27 @@ let currentStatus = Status.addNewMode;
 let currentPlantId = null;
 let plantToDeleteId = null;
 
+const noPlantFoundHtML = `<div class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-emerald-200 bg-emerald-50/40 px-6 py-16 text-center">
+  <!-- Plant / Leaf Icon -->
+  <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+    <svg xmlns="http://w3.org" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-7m0 0c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6zm0 0c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6z" />
+    </svg>
+  </div>
+
+  <!-- Main Heading -->
+  <h3 class="text-lg font-semibold text-gray-800">
+    Aucune plante trouvée
+  </h3>
+
+  <!-- Description -->
+  <p class="mt-1.5 max-w-sm text-sm text-gray-500">
+    Aucune plante ne correspond à votre recherche ou votre inventaire est actuellement vide.
+  </p>
+
+</div>
+`;
+
 await loadPlants();
 
 // 1. Extract unique values using Set
@@ -316,6 +337,15 @@ async function loadPlants() {
 
   if (!data) {
     console.log("returned");
+    return;
+  }
+
+  if (data.length === 0) {
+    const template = document.createElement("template");
+
+    template.innerHTML = noPlantFoundHtML.trim();
+
+    plantsParent.append(template.content);
     return;
   }
 
