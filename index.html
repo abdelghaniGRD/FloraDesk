@@ -97,10 +97,9 @@
     <main
       class="mx-auto grid w-full max-w-screen-2xl grid-cols-1 gap-4 px-4 pb-6 lg:grid-cols-[minmax(280px,360px)_minmax(0,1fr)] lg:items-start"
     >
-      <!-- aside for weather -->
-      <aside
-        class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-1"
-      >
+      <div class="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
+        <!-- aside for weather -->
+        <aside class="min-w-0 rounded-xl border border-gray-200 p-4">
         <label for="cityInput" class="font-medium">Météo de la pépinière</label>
         <div class="search-box flex flex-col gap-2 sm:flex-row sm:items-center">
           <input
@@ -129,11 +128,9 @@
           <p><strong>Précipitations actuelles :</strong> <span id="weatherPrecipitation"></span></p>
           <p id="weatherAdvice" class="rounded-lg bg-green-50 p-3 text-green-800"></p>
         </div>
-      </aside>
-      <!-- form -->
-      <div
-        class="min-w-0 rounded-xl border border-gray-200 p-4 lg:col-start-1 lg:row-start-2"
-      >
+        </aside>
+        <!-- form -->
+        <div class="min-w-0 rounded-xl border border-gray-200 p-4">
         <h2 class="font-bold mb-[10px]">Ajouter ou Modifier une Plante :</h2>
         <form class="addForm flex flex-col gap-4">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
@@ -238,11 +235,12 @@
             </button>
           </div>
         </form>
+        </div>
       </div>
 
       <!-- list plants section -->
       <section
-        class="plants grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-gray-200 p-3 sm:grid-cols-2 xl:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:p-4"
+        class="plants grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-gray-200 p-3 sm:grid-cols-2 xl:grid-cols-3 lg:col-start-2 lg:row-start-1 lg:p-4"
       >
         <div
           class="plant min-w-0 overflow-hidden rounded-xl border border-gray-200 p-3 shadow-sm"
