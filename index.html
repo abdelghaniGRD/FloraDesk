@@ -7,7 +7,7 @@
     <title>Document</title>
   </head>
   <body
-    class="min-h-screen overflow-x-hidden bg-gray-50 text-gray-800 antialiased"
+    class="min-h-screen scroll-smooth overflow-x-hidden bg-gray-50 text-gray-800 antialiased"
   >
     <!-- header -->
     <header
@@ -17,6 +17,7 @@
         Flora<span class="text-green-400">Desk</span>
       </div>
       <div
+        id="kpis"
         class="grid w-full grid-cols-1 gap-2 sm:grid-cols-3 lg:w-auto lg:flex lg:gap-3"
       >
         <div
@@ -42,15 +43,13 @@
           </div>
         </div>
       </div>
-      <ul
-        class="right flex w-full justify-center gap-6 text-white font-medium lg:w-auto"
-      >
-        <li><a> KPI's </a></li>
-        <li><a> Menu </a></li>
-        <li>
-          <a> Meteo </a>
-        </li>
-      </ul>
+      <nav aria-label="Navigation principale">
+        <ul class="right flex w-full justify-center gap-6 text-white font-medium lg:w-auto">
+          <li><a href="#kpis" class="hover:underline focus-visible:underline">KPI's</a></li>
+          <li><a href="#menu" class="hover:underline focus-visible:underline">Menu</a></li>
+          <li><a href="#meteo" class="hover:underline focus-visible:underline">Meteo</a></li>
+        </ul>
+      </nav>
     </header>
     <!-- search section -->
     <section
@@ -99,7 +98,7 @@
     >
       <div class="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-1">
         <!-- aside for weather -->
-        <aside class="min-w-0 rounded-xl border border-gray-200 p-4">
+        <aside id="meteo" class="min-w-0 rounded-xl border border-gray-200 p-4">
         <label for="cityInput" class="font-medium">Météo de la pépinière</label>
         <div class="search-box flex flex-col gap-2 sm:flex-row sm:items-center">
           <input
@@ -240,6 +239,7 @@
 
       <!-- list plants section -->
       <section
+        id="menu"
         class="plants grid min-w-0 grid-cols-1 gap-4 rounded-xl border border-gray-200 p-3 sm:grid-cols-2 xl:grid-cols-3 lg:col-start-2 lg:row-start-1 lg:p-4"
       >
         <div
